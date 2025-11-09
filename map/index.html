@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kathmandu Map(Html+CSS)</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .map-container {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    overflow: hidden;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/f/f5/Kathmandu_map.svg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* Pin base */
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    cursor: pointer;
+  }
+
+  /* Red circular pin */
+  .pin::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background-color: #e11d48;
+    border-radius: 50%;
+    display: block;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  /* Triangle tail */
+  .pin::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 10px solid #e11d48;
+  }
+
+  /* Tooltip text */
+  .tooltip {
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    background: white;
+    color: #111;
+    padding: 6px 10px;
+    border-radius: 6px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+    opacity: 0;
+    pointer-events: none;
+    font-size: 13px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .pin:hover .tooltip {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  /* Example pin positions */
+  .thamel { left: 52%; top: 40%; }
+  .patan { left: 55%; top: 65%; }
+  .boudha { left: 70%; top: 35%; }
+  .swyambhu { left: 45%; top: 45%; }
+  .airport { left: 68%; top: 48%; }
+
+  /* Map title */
+  .title {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div>
+  <div class="title">Kathmandu Map (HTML + CSS)</div>
+
+  <div class="map-container">
+    <div class="pin thamel"><div class="tooltip">Thamel</div></div>
+    <div class="pin patan"><div class="tooltip">Patan</div></div>
+    <div class="pin boudha"><div class="tooltip">Boudha</div></div>
+    <div class="pin swyambhu"><div class="tooltip">Swayambhunath</div></div>
+    <div class="pin airport"><div class="tooltip">Tribhuvan Airport</div></div>
+  </div>
+</div>
+
+</body>
+</html>
